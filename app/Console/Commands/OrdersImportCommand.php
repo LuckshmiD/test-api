@@ -45,7 +45,7 @@ class OrdersImportCommand extends Command
 
         $this->info("Starting queued import for: {$filePath}");
 
-        // Dispatch a single job to handle the heavy file reading and batching
+        // Dispatch import order job in the defined queue
         ImportOrderJob::dispatch($filePath)->onQueue('imports');
 
         $this->info("Import job dispatched to the 'imports' queue.");
