@@ -21,7 +21,7 @@ class OrdersImportCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Imports a large CSV of orders and queues the processing workflow.';
+    protected $description = 'Import simple csv of customer id and order total amount';
 
     protected $kpiService;
 
@@ -43,9 +43,6 @@ class OrdersImportCommand extends Command
             return 1;
         }
 
-        $this->info("Starting queued import for: {$filePath}");
-
-        // Dispatch import order job in the defined queue
         ImportOrderJob::dispatch($filePath)->onQueue('imports');
 
         $this->info("Import job dispatched to the 'imports' queue.");

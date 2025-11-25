@@ -19,7 +19,7 @@ class ProcessOrderWorkflowJob implements ShouldQueue
     public function __construct(int $orderId)
     {
         $this->orderId = $orderId;
-        $this->onQueue('processing'); // High-priority queue
+        $this->onQueue('processing');
     }
 
     public function handle(KpiService $kpiService): void
@@ -31,19 +31,19 @@ class ProcessOrderWorkflowJob implements ShouldQueue
         }
 
         try {
-            // RESERVE STOCK (Transactional/Atomic operation)
+            // RESERVE STOCK
             $this->reserveStock($order);
 
             // SIMULATE PAYMENT
             $paymentResult = $this->simulatePayment($order->total);
 
             if ($paymentResult['success']) {
-                // PAYMENT CALLBACK & FINALIZATION
+                // PAYMENT CALLBACK
                 $order->status = Order::STATUS_PAID;
                 $order->payment_txn_id = $paymentResult['txn_id'];
                 $order->save();
 
-                // ANALYTICS UPDATE
+                // KPI UPDATE
                 $kpiService->recordOrder($order);
 
                 echo "Order #{$order->id} successfully processed and paid.\n";
@@ -67,7 +67,6 @@ class ProcessOrderWorkflowJob implements ShouldQueue
 
             echo "Order #{$order->id} failed due to exception: {$e->getMessage()}. Rolled back.\n";
             NotifyOrderProcessedJob::dispatch($order->id, 'FAILURE');
-            // Re-throw if necessary for queue retry mechanism
             throw $e;
         }
     }

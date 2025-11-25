@@ -23,19 +23,7 @@ class OrderProcessedNotification extends Notification
 
     public function via($notifiable)
     {
-        return ['mail', 'database']; 
-    }
-
-    public function toMail($notifiable)
-    {
-        return (new Mailable)
-            ->subject("Order #{$this->order->id} {$this->statusType}")
-            ->html("
-                <h1>Order Update: #{$this->order->id}</h1>
-                <p>Status: {$this->order->status}</p>
-                <p>Customer: {$this->order->customer_id}</p>
-                <p>Total: {$this->order->total}</p>
-            ");
+        return ['database'];
     }
 
     public function toDatabase($notifiable)

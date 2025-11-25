@@ -22,7 +22,7 @@ class NotifyOrderProcessedJob implements ShouldQueue
     {
         $this->orderId = $orderId;
         $this->statusType = $statusType;
-        $this->onQueue('notifications'); // Dedicated queue for notifications
+        $this->onQueue('notifications');
     }
 
     public function handle(): void

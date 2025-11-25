@@ -35,8 +35,8 @@ class ImportOrderJob implements ShouldQueue
             throw new Exception("Could not open file: {$this->filePath}");
         }
 
-        // Assuming CSV header: customer_id, total, status
-        $header = fgetcsv($file); // Skip header row
+        // Assuming CSV header: customer_id, total
+        $header = fgetcsv($file);
 
         $batch = [];
         $batchSize = 1000;
@@ -69,7 +69,6 @@ class ImportOrderJob implements ShouldQueue
 
     private function processBatch(array $batch): void
     {
-        // Insert orders into the database
         DB::table('orders')->insert($batch);
 
         // Retrieve the newly created orders to get their IDs

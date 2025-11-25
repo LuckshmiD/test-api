@@ -12,6 +12,11 @@ class Order extends Model
     protected $table = 'orders';
     protected $guarded = [];
 
+    protected $dates = [
+        'created_at',
+        'updated_at',
+    ];
+
     const STATUS_PENDING = 'PENDING';
     const STATUS_PAID = 'PAID';
     const STATUS_FAILED = 'FAILED';
